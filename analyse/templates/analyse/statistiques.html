@@ -1,0 +1,29 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Statistiques{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Statistiques descriptives</h1>
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Calculer</button>
+    </form>
+</div>
+{% if resultats %}
+<div class="carte">
+    <h2>Résultats pour « {{ colonne }} »</h2>
+    <div class="stats">
+        {% for nom, valeur in resultats %}
+            <div class="stat"><span>{{ nom }}</span><strong>{{ valeur }}</strong></div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% if frequences %}
+<div class="carte">
+    <h2>Fréquences de « {{ colonne }} »</h2>
+    <div class="defilement">{{ frequences|safe }}</div>
+</div>
+{% endif %}
+<a href="{% url 'apercu' %}">← Retour à l'aperçu</a>
+{% endblock %}
+

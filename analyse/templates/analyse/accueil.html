@@ -1,0 +1,11 @@
+{% extends "analyse/base.html" %}
+{% block contenu %}
+<div class="carte">
+    <h1>Bienvenue sur ANALYSOM</h1>
+    <p>Plateforme d'analyse de données : importe un fichier CSV, TXT ou Excel, explore-le,
+       calcule des statistiques, filtre, regroupe et crée des graphiques.</p>
+    <p>Crée un compte ou connecte-toi : tes fichiers et ton historique restent privés.</p>
+    <a class="bouton" href="{% url 'login' %}">Connexion</a>
+    <a class="bouton secondaire" href="{% url 'inscription' %}">Inscription</a>
+</div>
+{% endblock %}

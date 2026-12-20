@@ -1,0 +1,24 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Historique{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Mon historique</h1>
+    {% if analyses %}
+    <div class="defilement">
+    <table class="tableau">
+        <tr><th>Date</th><th>Outil</th><th>Fichier</th></tr>
+        {% for a in analyses %}
+        <tr>
+            <td>{{ a.date|date:"d/m/Y H:i" }}</td>
+            <td>{{ a.get_outil_display }}</td>
+            <td>{{ a.dataset|default:"(fichier supprimé)" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    <p><small>Les 50 dernières analyses.</small></p>
+    {% else %}
+        <p>Aucune analyse pour le moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

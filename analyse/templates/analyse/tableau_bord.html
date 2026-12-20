@@ -1,0 +1,67 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:0 0 20px; }
+    .kpi { border-radius:14px; padding:14px 16px; }
+    .kpi span { display:block; font-size:13px; color:#6b7390; }
+    .kpi strong { font-size:26px; color:#0b1f5c; }
+    .k1 { background:#eaf2ff; } .k2 { background:#fdeaf4; } .k3 { background:#f1ebfd; } .k4 { background:#e6f5fb; }
+    .colonnes { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    @media (max-width:900px) { .colonnes { grid-template-columns:1fr; } }
+    #content-main img { max-width:min(100%, 640px); }
+</style>
+{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Accueil</a> › Tableau de bord</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+    <div class="kpis">
+        <div class="kpi k1"><span>Utilisateurs</span><strong>{{ nb_utilisateurs }}</strong></div>
+        <div class="kpi k2"><span>Fichiers</span><strong>{{ nb_datasets }}</strong></div>
+        <div class="kpi k3"><span>Analyses</span><strong>{{ nb_analyses }}</strong></div>
+        <div class="kpi k4"><span>Lignes par fichier (moyenne)</span><strong>{{ moyenne_lignes|default:0|floatformat:0 }}</strong></div>
+    </div>
+
+    <h2>Analyses par jour (14 derniers jours)</h2>
+    <img src="data:image/png;base64,{{ graphique_jours }}" alt="Analyses par jour">
+    {% if par_jour %}
+    <table>
+        <tr><th>Jour</th><th>Analyses</th></tr>
+        {% for jour, n in par_jour %}<tr><td>{{ jour|date:"d/m/Y" }}</td><td>{{ n }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p>Aucune analyse sur la période.</p>{% endif %}
+
+    <div class="colonnes">
+        <div>
+            <h2>Outils les plus utilisés</h2>
+            {% if par_outil %}
+                <img src="data:image/png;base64,{{ graphique_outils }}" alt="Outils les plus utilisés">
+                <table>
+                    <tr><th>Outil</th><th>Utilisations</th></tr>
+                    {% for nom, n in par_outil %}<tr><td>{{ nom }}</td><td>{{ n }}</td></tr>{% endfor %}
+                </table>
+            {% else %}<p>Aucune utilisation pour le moment.</p>{% endif %}
+        </div>
+        <div>
+            <h2>Utilisateurs les plus actifs</h2>
+            {% if meilleurs_utilisateurs %}
+                <table>
+                    <tr><th>Utilisateur</th><th>Analyses</th></tr>
+                    {% for u in meilleurs_utilisateurs %}<tr><td>{{ u.username }}</td><td>{{ u.nombre }}</td></tr>{% endfor %}
+                </table>
+            {% else %}<p>Aucune activité.</p>{% endif %}
+
+            <h2>Utilisateurs récents</h2>
+            <table>
+                <tr><th>Nom</th><th>Rôle</th><th>Inscription</th></tr>
+                {% for u in recents %}
+                <tr><td>{{ u.username }}</td>
+                    <td>{% if u.is_superuser %}Administrateur{% elif u.is_staff %}Personnel{% else %}Utilisateur{% endif %}</td>
+                    <td>{{ u.date_joined|date:"d/m/Y" }}</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

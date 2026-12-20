@@ -1,0 +1,18 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Graphiques{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Visualisation</h1>
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Créer le graphique</button>
+    </form>
+</div>
+{% if graphique %}
+<div class="carte">
+    <img src="data:image/png;base64,{{ graphique }}" alt="Graphique statistique">
+</div>
+{% endif %}
+<a href="{% url 'apercu' %}">← Retour à l'aperçu</a>
+{% endblock %}
+

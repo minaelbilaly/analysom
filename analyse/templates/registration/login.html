@@ -1,0 +1,16 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Connexion</h1>
+    <p>Accédez à votre espace ANALYSOM</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">Se connecter</button>
+    </form>
+    <p><a href="{% url 'password_reset' %}">Mot de passe oublié ?</a></p>
+    <p>Pas encore de compte ? <a href="{% url 'inscription' %}">S'inscrire</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Aperçu{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Aperçu des données</h1>
+    <p>Nombre de lignes : <strong>{{ nombre_lignes }}</strong> —
+       Nombre de colonnes : <strong>{{ nombre_colonnes }}</strong></p>
+    <h2>Premières lignes</h2>
+    <div class="defilement">{{ tableau|safe }}</div>
+</div>
+<div class="carte">
+    <h2>Colonnes, types et valeurs manquantes</h2>
+    <div class="defilement">{{ infos|safe }}</div>
+</div>
+{% endblock %}
+

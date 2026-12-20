@@ -1,0 +1,30 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Importer un fichier{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Importer un fichier</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="depot" id="depot">
+            <svg class="ic grand"><use href="#i-upload"/></svg>
+            <strong>Glissez-déposez votre fichier ici</strong>
+            <span>ou cliquez pour le parcourir</span>
+            <small>Formats supportés : CSV, TXT, Excel (.xlsx) — taille maximale : 10 Mo</small>
+            {{ form.fichier }}
+            <em id="nom-fichier"></em>
+        </label>
+        {{ form.fichier.errors }}
+        <button type="submit">Importer et prévisualiser</button>
+    </form>
+    <p><small>Le séparateur (virgule, point-virgule, tabulation) est détecté automatiquement.</small></p>
+</div>
+<script>
+    // Affiche le nom du fichier choisi ou déposé (le champ couvre toute la zone, le dépôt fonctionne seul).
+    const depot = document.getElementById("depot");
+    const champ = depot.querySelector("input[type=file]");
+    const nom = document.getElementById("nom-fichier");
+    champ.addEventListener("change", () => { nom.textContent = champ.files.length ? champ.files[0].name : ""; });
+    ["dragenter", "dragover"].forEach(e => depot.addEventListener(e, () => depot.classList.add("survol")));
+    ["dragleave", "drop"].forEach(e => depot.addEventListener(e, () => depot.classList.remove("survol")));
+</script>
+{% endblock %}

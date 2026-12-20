@@ -1,0 +1,42 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<div class="bienvenue">
+    <div>
+        <h1>Bienvenue, {{ user.username }}</h1>
+        <p>Votre plateforme d'analyse et de gestion de données.</p>
+    </div>
+    <a class="bouton" href="{% url 'importer' %}">Importer un fichier</a>
+</div>
+
+<div class="kpis">
+    <div class="kpi k1"><svg class="ic"><use href="#i-folder"/></svg><div><span>Fichiers</span><strong>{{ nb_fichiers }}</strong></div></div>
+    <div class="kpi k2"><svg class="ic"><use href="#i-chart"/></svg><div><span>Analyses</span><strong>{{ nb_analyses }}</strong></div></div>
+    <div class="kpi k3"><svg class="ic"><use href="#i-layers"/></svg><div><span>Lignes traitées</span><strong>{{ lignes_traitees }}</strong></div></div>
+    <div class="kpi k4"><svg class="ic"><use href="#i-clock"/></svg><div><span>Analyses aujourd'hui</span><strong>{{ analyses_aujourdhui }}</strong></div></div>
+</div>
+
+<div class="deux-colonnes">
+    <div class="carte">
+        <h2 style="margin-top:0">Évolution des analyses</h2>
+        <img src="data:image/png;base64,{{ graphique }}" alt="Évolution des analyses">
+    </div>
+    <div class="carte">
+        <h2 style="margin-top:0">Fichiers récents</h2>
+        {% if recents %}
+        <table>
+            <tr><th>Fichier</th><th>Lignes</th><th>Analyses</th><th>Date</th></tr>
+            {% for d in recents %}
+            <tr>
+                <td>{{ d.nom_original }}</td><td>{{ d.nb_lignes }}</td><td>{{ d.nb_analyses }}</td>
+                <td>{{ d.date_import|date:"d/m/Y" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p><a href="{% url 'datasets' %}">Voir tout →</a></p>
+        {% else %}
+            <p>Aucun fichier pour le moment. <a href="{% url 'importer' %}">Importe ton premier fichier.</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

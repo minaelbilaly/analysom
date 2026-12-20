@@ -1,0 +1,21 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Sélection et filtrage{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Sélection et filtrage</h1>
+    <p><small>Ordre d'application : filtre → lignes → colonnes.</small></p>
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Appliquer</button>
+    </form>
+</div>
+{% if tableau %}
+<div class="carte">
+    <h2>Résultat : {{ total }} ligne{{ total|pluralize }}</h2>
+    {% if total > limite %}<p><small>Seules les {{ limite }} premières lignes sont affichées.</small></p>{% endif %}
+    <div class="defilement">{{ tableau|safe }}</div>
+</div>
+{% endif %}
+<a href="{% url 'apercu' %}">← Retour à l'aperçu</a>
+{% endblock %}
+

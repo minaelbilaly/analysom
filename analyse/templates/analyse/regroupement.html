@@ -1,0 +1,19 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Regroupement{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Regroupement (groupby)</h1>
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Calculer</button>
+    </form>
+</div>
+{% if tableau %}
+<div class="carte">
+    <h2>Résultat</h2>
+    <div class="defilement">{{ tableau|safe }}</div>
+</div>
+{% endif %}
+<a href="{% url 'apercu' %}">← Retour à l'aperçu</a>
+{% endblock %}
+

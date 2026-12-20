@@ -1,0 +1,5 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<p><a href="{% url 'tableau_de_bord' %}"><strong>→ Tableau de bord (statistiques d'usage)</strong></a></p>
+{{ block.super }}
+{% endblock %}

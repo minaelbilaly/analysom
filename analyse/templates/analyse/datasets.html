@@ -1,0 +1,30 @@
+{% extends "analyse/base.html" %}
+{% block titre %}Mes fichiers{% endblock %}
+{% block contenu %}
+<div class="carte">
+    <h1>Mes fichiers</h1>
+    {% if datasets %}
+    <div class="defilement">
+    <table class="tableau">
+        <tr><th>Fichier</th><th>Lignes</th><th>Colonnes</th><th>Importé le</th><th>Actions</th></tr>
+        {% for d in datasets %}
+        <tr>
+            <td>{{ d.nom_original }}{% if d.pk == actif %} <strong>(actif)</strong>{% endif %}</td>
+            <td>{{ d.nb_lignes }}</td>
+            <td>{{ d.nb_colonnes }}</td>
+            <td>{{ d.date_import|date:"d/m/Y H:i" }}</td>
+            <td>
+                <form method="post" action="{% url 'choisir_dataset' d.pk %}" style="display:inline">{% csrf_token %}<button type="submit">Utiliser</button></form>
+                <form method="post" action="{% url 'supprimer_dataset' d.pk %}" style="display:inline"
+                      onsubmit="return confirm('Supprimer ce fichier ?')">{% csrf_token %}<button type="submit" class="secondaire">Supprimer</button></form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    {% else %}
+        <p>Aucun fichier pour le moment.</p>
+    {% endif %}
+    <a class="bouton" href="{% url 'importer' %}">Importer un fichier</a>
+</div>
+{% endblock %}
