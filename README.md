@@ -5,7 +5,6 @@
 > Importez un fichier CSV, TXT ou Excel, explorez-le, calculez des statistiques, filtrez, regroupez et générez des graphiques, **sans écrire une seule ligne de code**.
 
 Projet réalisé par **Mina ELBILALY**, **Siham LOUKCH** et **Oussama LAQSOUR**
-Licence Professionnelle Informatique Appliquée · Université Mundiapolis · 2026
 
 ---
 
@@ -27,13 +26,13 @@ Licence Professionnelle Informatique Appliquée · Université Mundiapolis · 20
 
 ---
 
-## 1. 🎯 Contexte et problématique
+## 1. Contexte et problématique
 
 - **Contexte** : de grandes quantités de données sont stockées dans des fichiers CSV, TXT et Excel. Leur exploitation demande normalement des connaissances en programmation et en statistiques.
 - **Problématique** : comment faciliter l'analyse et la visualisation des données pour des utilisateurs qui ne maîtrisent pas la programmation ?
 - **Solution** : une application web pour importer, explorer, analyser et visualiser des données sans écrire de code.
 
-## 2. 💡 Solution proposée et objectifs
+## 2. Solution proposée et objectifs
 
 ANALYSOM est une application web qui permet aux utilisateurs de transformer facilement leurs fichiers en informations exploitables.
 
@@ -46,9 +45,9 @@ Objectifs du projet :
 
 L'objectif général : **rendre l'analyse de données accessible à tous**.
 
-## 3. ✨ Fonctionnalités
+## 3.  Fonctionnalités
 
-### 👤 Côté utilisateur (6 fonctionnalités)
+###  Côté utilisateur (6 fonctionnalités)
 
 | Fonctionnalité | Description |
 |---|---|
@@ -59,7 +58,7 @@ L'objectif général : **rendre l'analyse de données accessible à tous**.
 | Graphiques | 8 types de graphiques générés avec Seaborn |
 | Historique | Liste des analyses effectuées |
 
-### 🛠️ Côté administrateur (5 fonctionnalités)
+###  Côté administrateur (5 fonctionnalités)
 
 | Fonctionnalité | Description |
 |---|---|
@@ -69,11 +68,11 @@ L'objectif général : **rendre l'analyse de données accessible à tous**.
 | Statistiques d'utilisation | Historique des analyses avec navigation par date |
 | Tableau de bord | Nombre d'utilisateurs, de fichiers, d'analyses, outils les plus utilisés, utilisateurs les plus actifs, analyses par jour |
 
-### 📈 Les 8 types de graphiques
+###  Les 8 types de graphiques
 
 `histplot` (histogramme) · `kdeplot` (densité) · `boxplot` (boîte à moustaches) · `scatterplot` (nuage de points) · `lineplot` (courbe) · `barplot` (barres) · `countplot` (comptage) · `heatmap` (corrélations)
 
-## 4. 🧰 Technologies utilisées
+## 4.  Technologies utilisées
 
 | Technologie | Rôle dans le projet |
 |---|---|
@@ -87,7 +86,7 @@ L'objectif général : **rendre l'analyse de données accessible à tous**.
 
 Une solution web complète, open source et en Python.
 
-## 5. 📚 Étude théorique
+## 5.  Étude théorique
 
 ### Django, le framework web
 
@@ -114,7 +113,7 @@ Une solution web complète, open source et en Python.
 
 Matplotlib crée et personnalise les graphiques. Seaborn, basé dessus, est spécialisé dans la visualisation statistique (histogramme, boxplot, nuage de points, heatmap des corrélations).
 
-## 6. 🏗️ Conception et architecture
+## 6.  Conception et architecture
 
 ### Architecture technique
 
@@ -149,7 +148,7 @@ Utilisateur ──1→N──▶ Dataset ──1→N──▶ Colonne
 | `Colonne` | Une colonne d'un fichier : nom, type Pandas, nombre de valeurs manquantes |
 | `Analyse` | Une ligne par outil utilisé (aperçu, statistiques, sélection, regroupement, graphiques) |
 
-## 7. 📁 Structure du projet
+## 7.  Structure du projet
 
 ```
 analysom/
@@ -173,7 +172,7 @@ analysom/
 
 > Adaptez cet arbre si l'organisation exacte de votre dépôt diffère.
 
-## 8. 🚀 Installation et lancement rapide
+## 8.  Installation et lancement rapide
 
 ### Prérequis
 
@@ -206,22 +205,6 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\venv\Scripts\python.exe manage.py runserver
 ```
 
-### Linux / macOS
-
-```bash
-git clone https://github.com/<votre-compte>/analysom.git
-cd analysom
-
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-python manage.py makemigrations analyse
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
-```
-
 Ouvrez ensuite **http://127.0.0.1:8000/** dans votre navigateur.
 
 - Les fois suivantes, seule la commande `runserver` est nécessaire.
@@ -238,7 +221,7 @@ Le dossier `exemples/` contient deux fichiers pour essayer l'application tout de
 | `notes_etudiants.csv` | 30 étudiants (Nom, Classe, Maths, Informatique, Absences), avec deux notes manquantes |
 | `ventes_magasin.xlsx` | 36 lignes (Mois, Produit, Quantité, Prix) pour tester l'import Excel |
 
-## 9. 🧱 Réalisation pas à pas, de zéro à l'application
+## 9.  Réalisation pas à pas, de zéro à l'application
 
 Cette section décrit, dans l'ordre, les étapes suivies pour construire ANALYSOM.
 
@@ -423,7 +406,7 @@ python manage.py test
 
 Voir la section [Installation et lancement rapide](#8--installation-et-lancement-rapide).
 
-## 10. 🖥️ Utiliser l'application et résultats
+## 10.  Utiliser l'application et résultats
 
 Scénario de démonstration avec `exemples/notes_etudiants.csv` :
 
@@ -444,7 +427,7 @@ Scénario de démonstration avec `exemples/notes_etudiants.csv` :
 ![Tableau de bord](docs/images/tableau-de-bord.png)
 -->
 
-## 11. 🔒 Sécurité
+## 11.  Sécurité
 
 - Authentification obligatoire pour tous les outils d'analyse (`@login_required`).
 - Isolation des données : chaque requête filtre par utilisateur ; accéder au fichier d'un autre donne une 404.
@@ -453,9 +436,9 @@ Scénario de démonstration avec `exemples/notes_etudiants.csv` :
 - Aucune saisie de code : les opérateurs, colonnes et types de graphiques viennent de listes fermées.
 - Actions sensibles en `POST` uniquement, avec protection CSRF de Django.
 - `mark_safe` utilisé seulement sur des tableaux Pandas dont les cellules sont déjà échappées.
-- ⚠️ **Avant un déploiement réel** : changer `SECRET_KEY`, mettre `DEBUG = False` et renseigner `ALLOWED_HOSTS`.
+- **Avant un déploiement réel** : changer `SECRET_KEY`, mettre `DEBUG = False` et renseigner `ALLOWED_HOSTS`.
 
-## 12. 🔭 Pistes d'amélioration
+## 12.  Pistes d'amélioration
 
 - Export des graphiques et des résultats (PNG, PDF, Excel).
 - Nettoyage de données (remplir ou supprimer les valeurs manquantes).
