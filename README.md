@@ -1,4 +1,4 @@
-# 📊 ANALYSOM
+#  ANALYSOM
 
 **Application web d'analyse et de visualisation de données**, réalisée avec Django, Pandas et Seaborn.
 
@@ -8,7 +8,7 @@ Projet réalisé par **Mina ELBILALY**, **Siham LOUKCH** et **Oussama LAQSOUR**
 
 ---
 
-## 📑 Sommaire
+##  Sommaire
 
 1. [Contexte et problématique](#1--contexte-et-problématique)
 2. [Solution proposée et objectifs](#2--solution-proposée-et-objectifs)
@@ -221,7 +221,7 @@ Le dossier `exemples/` contient deux fichiers pour essayer l'application tout de
 | `notes_etudiants.csv` | 30 étudiants (Nom, Classe, Maths, Informatique, Absences), avec deux notes manquantes |
 | `ventes_magasin.xlsx` | 36 lignes (Mois, Produit, Quantité, Prix) pour tester l'import Excel |
 
-## 9.  Réalisation pas à pas, de zéro à l'application
+## 9.  Réalisation de l'application
 
 Cette section décrit, dans l'ordre, les étapes suivies pour construire ANALYSOM.
 
@@ -446,10 +446,9 @@ Scénario de démonstration avec `exemples/notes_etudiants.csv` :
 - Base PostgreSQL et déploiement en ligne.
 - Envoi réel d'e-mails pour la réinitialisation du mot de passe.
 
-## 13. 👩‍💻 Auteurs
+## 13. Auteurs
 
 - **Mina ELBILALY**
 - **Siham LOUKCH**
 - **Oussama LAQSOUR**
 
-*Licence Professionnelle Informatique Appliquée, Université Mundiapolis, 2026.*
