@@ -183,7 +183,7 @@ analysom/
 
 ```powershell
 # 1. Cloner le dépôt
-git clone https://github.com/<votre-compte>/analysom.git
+git clone https://github.com/minaelbilaly/analysom.git
 cd analysom
 
 # 2. Créer et activer l'environnement virtuel
